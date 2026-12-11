@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\Exc}{\operatorname{Exc}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\title{Uniform discrepancy control from cofinal nef approximation in arbitrary flip sequences}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a prescribed sequence of negative flips, we give a comparison on all common resolutions between the remaining discrepancy gain toward a fixed nef birational contraction and the loss of nefness of an auxiliary divisor on the original model. This supplies a uniform estimate over all divisorial valuations, without requiring a scaling equality at any step. In the presence of a common Cartier multiple, the local vanishing argument of Hacon--Wang then terminates any sequence admitting cofinal nef approximations by classes tending to zero in the original nef cone. The comparison and criterion are relative over an arbitrary variety in characteristic zero. In the absolute projective rational-boundary case, we replace the fixed nef model by a sandwich using asymptotic orders and stabilization of asymptotic multiplier ideals, also without a scaling rule. We state separately an index-removal implication over $\C$ conditional on the cyclic valuation theorem used in the recent Hacon--Wang preprint. The existence of the required cofinal approximations for unrestricted flip sequences is not proved; in particular this is not a solution of the termination conjecture.
+\end{abstract}
+
+\section{Setting and the criterion}
+Let $k$ be algebraically closed of characteristic zero. All varieties are of finite type over $k$. Let $(X_0,B_0)$ be a $\Q$-factorial klt pair, projective over a variety $S$, with effective real boundary. Write $D_i=K_{X_i}+B_i$ along a prescribed sequence of $D_i$-negative extremal flips over $S$:
+\[
+ (X_0,B_0)\dashrightarrow (X_1,B_1)\dashrightarrow\cdots.
+\]
+The boundary is strictly transformed; the canonical divisors are defined by one rational top form. All the models are $\Q$-factorial and klt. We use log discrepancies, denoted $a_i(v)=A_{X_i,B_i}(v)$. A divisorial valuation may be a positive multiple of a prime-divisor order; an integer-valued divisorial valuation is a positive integral multiple of its normalized order. All valuations considered have centers on these models. Properness over $S$ ensures that one having a center on any one of the models has a center on every proper common resolution and every other model over $S$.
+
+For a fixed common smooth resolution of finitely many models, use $p_i$ for the map to $X_i$. Pullback differences are interpreted on higher common resolutions whenever necessary. By the negativity lemma \cite[Lemma 3.39]{KM},
+\begin{equation}\label{eq:monotone}
+ F_i=p_0^*D_0-p_i^*D_i\geq0,\qquad F_{i+1}-F_i=\Delta_i\geq0.
+\end{equation}
+Indeed for a single flip the difference is exceptional over both small models; its negative is nef over the negative-side model since the positive adjoint is relatively ample. The differences telescope. Each $F_i$ is exceptional over both $X_0$ and $X_i$, by smallness of the entire composition. On a resolution extracting $v$, the discrepancy transformation formula gives $F_i(v)=a_i(v)-a_0(v)$ and $\Delta_i(v)=a_{i+1}(v)-a_i(v)$. These identities do not assert strict increase for a fixed valuation at every step.
+
+\begin{definition}[Cofinal nef approximation]\label{def:cofinal}
+For an infinite sequence, we require indices $i_j\to\infty$ and real Cartier divisors $A^{(j)}$ on $X_0$, nef over $S$, with strict transforms $A^{(j)}_{i_j}$ such that
+\begin{equation}\label{eq:cofinal}
+ D_{i_j}+A^{(j)}_{i_j}\ \text{is nef over }S,\qquad [A^{(j)}]\longrightarrow0\ \text{in }N^1(X_0/S)_\R.
+\end{equation}
+Here the numerical space is that of divisors modulo intersection with curves in fibers; equivalently one can use a fixed finite list of Cartier divisors and coefficients tending to zero, up to relatively numerically trivial classes. In the absolute rational-boundary argument below the $A^{(j)}$ are assumed $\Q$-Cartier.
+\end{definition}
+This assumption imposes no equality with the flipping ray and no inequalities at earlier steps. For example, it suffices to have nef transforms of $D_0+t_j H$ at arbitrarily late stages with $t_j\downarrow0$ and $H$ fixed ample, even if the selected rays were not chosen by a scaling rule. It is not asserted that an arbitrary sequence enjoys this property.
+
+\section{A relative comparison on all higher models}
+Assume there is a projective over $S$, $\Q$-factorial birational contraction $X_0\dashrightarrow M$ (no extraction), with $B_M$ the pushforward and $D_M=K_M+B_M$ nef over $S$. We assume the map is $D_0$-nonpositive: on a common resolution $p_0,h$ of $X_0,M$,
+\begin{equation}\label{eq:E}
+ E=p_0^*D_0-h^*D_M\geq0,\qquad E\text{ is }h\text{-exceptional}.
+\end{equation}
+A usual log minimal model given by a birational contraction satisfies this assumption (the discrepancy inequalities for contracted divisors, followed by negativity); we use only the explicit condition \eqref{eq:E}, not existence of such a model. We have no need of semiampleness.
+
+\begin{theorem}[Domination by a single nef perturbation]\label{thm:comparison}
+In this setting let $A$ be real Cartier and nef over $S$ on $X_0$. If $D_i+A_i$ is nef over $S$, then on every common resolution of the indicated models,
+\begin{equation}\label{eq:comparison}
+ 0\leq G_i:=E-F_i=p_i^*D_i-h^*D_M\leq T(A):=h^*A_M-p_0^*A.
+\end{equation}
+The divisor $T(A)$ is effective and is determined on a fixed common resolution of $X_0,M$ by the relative numerical class of $A$. The $G_i$ are nonincreasing as Cartier b-divisors.
+\end{theorem}
+\begin{proof}
+On a common resolution $U$, $G_i$ is exceptional over $M$: any divisor of $M$ has a corresponding divisor of $X_0$ and $X_i$, with equal adjoint coefficients. Since $F_i$ is $p_i$-exceptional, $(p_i)_*G_i=(p_i)_*E\geq0$. For a curve contracted by $p_i$, the curve also maps to a point of $S$, so $h^*D_M$ has nonnegative intersection with it. Thus $-G_i$ is $p_i$-nef. The version of the negativity lemma with effective pushforward gives $G_i\geq0$. This argument needs neither $M\to X_i$ nor $X_i\to M$ to be a morphism.
+
+By the no-extraction hypothesis, $T(A)$ is $h$-exceptional; its negative is $h$-nef since $A$ is nef over $S$. Hence $T(A)\geq0$. In particular if $A\equiv_S0$, the same argument for $-A$ gives $T(A)=0$. Linearity then shows that $T$ factors through numerical classes. These assertions hold on the fixed common resolution and pull back on higher ones.
+
+For the upper bound use the identity
+\begin{align*}
+ G_i-T(A)={}&p_i^*(D_i+A_i)-h^*(D_M+A_M)\\
+ &+p_0^*A-p_i^*A_i.
+\end{align*}
+The first difference is exceptional over $M$ and $h$-nef, using nefness of $D_i+A_i$ over $S$. It is therefore nonpositive. We do not require $D_M+A_M$ to be nef. The second difference is exceptional over $X_i$ and $p_i$-nef, using nefness of $A$ on $X_0$. It too is nonpositive. This proves the inequality. Monotonicity follows from \eqref{eq:monotone}. All operations commute with pullback to higher resolutions.
+\end{proof}
+
+Choose a fixed finite basis of the relative numerical divisor space, represented by real Cartier divisors $H_1,\ldots,H_r$ on $X_0$. Choose a common smooth resolution $W$ of $X_0,M$ on which the supports of $E$, $T(H_j)$ and $B_W$ are contained in a reduced simple normal crossings divisor $L$, where $K_W+B_W=p_0^*D_0$. This can be achieved by log resolution. The coefficients of $B_W$ are strictly less than one. Thus for some $0<\eta\leq1$, $B_W\leq(1-\eta)L$ and
+\begin{equation}\label{eq:eta}
+ a_i(v)\geq a_0(v)=A_W(v)-v(B_W)\geq\eta A_W(v).
+\end{equation}
+The last inequality uses log canonicity of the log smooth pair $(W,L)$, i.e. $v(L)\leq A_W(v)$. In particular it remains true if some coefficients of $B_W$ are negative.
+Choose any norm on the numerical space. There is a constant $c_W\geq1$ such that for every initially nef $A$,
+\begin{equation}\label{eq:norm}
+ 0\leq T(A)\leq c_W\|[A]\|L.
+\end{equation}
+Indeed $T$ is a fixed linear map into the finite-dimensional span of prime components of $L$. All norms on the finite-dimensional coefficient space are equivalent. The same assertion can alternatively be phrased in a chosen finite-dimensional span of auxiliary divisors without any numerical-space notation.
+
+\begin{corollary}[Whole-tail control]\label{cor:tail}
+At a stage $i$ satisfying the nefness hypothesis of Theorem \ref{thm:comparison}, for every later stage $j\geq i$ and every divisorial valuation $v$,
+\begin{equation}\label{eq:tail}
+ 0\leq a_M(v)-a_j(v)=G_j(v)\leq c_W\|[A]\|A_W(v),
+ \qquad 0\leq\Delta_j(v)\leq c_W\|[A]\|A_W(v)
+\end{equation}
+(the second bound whenever there is a next flip). Thus cofinal nef approximation gives uniform convergence of $a_j(v)$ to $a_M(v)$ after dividing by $A_W(v)$.
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:comparison}, \eqref{eq:norm}, $v(L)\leq A_W(v)$ and $0\leq G_{j+1}\leq G_j\leq G_i$. The discrepancy identity is valid on a resolution extracting $v$. No common resolution of the entire infinite sequence is used.
+\end{proof}
+
+\section{From uniform estimates to termination}
+We record the quantitative local implication of the vanishing argument in Hacon--Wang \cite[Section 6, Claims 6.1--6.2]{HW}. Its proof uses standard algebraic vanishing and effective freeness, not the new cyclic valuation assertion in their work.
+
+\begin{lemma}[A gap for a nontrivial flip]\label{lem:gap}
+For a nontrivial flip of $n$-dimensional effective klt pairs with rational boundaries, suppose $qD$ and $qD^+$ are Cartier for the same integer $q\geq2$. There is a divisorial valuation $v$ for which
+\begin{equation}\label{eq:gap}
+ \Delta(v)\geq \frac{A_{X,B}(v)}{q(1+nN(n))-1},
+\end{equation}
+where $N(n)$ depends only on the dimension.
+\end{lemma}
+\begin{proof}
+Write $f:X\to Z$, $f^+:X^+\to Z$ for the small contractions and $p:U\to X$, $p^+:U\to X^+$ for a simultaneous log resolution. It suffices to work locally over the target $Z$, which can be covered by affine opens; no absolute projectivity is needed. Put
+\[
+ S_-=K_U-p^*D,\quad S_+=K_U-(p^+)^*D^+,\quad F=S_+-S_-=p^*D-(p^+)^*D^+.
+\]
+The difference $F$ is effective and exceptional over both sides. The supports used in rounding are SNC on $U$. By Koll\'ar's effective basepoint-freeness \cite{Kol,BCHM}, applied to the $f$-ample Cartier divisor $-qD$ and the ample difference $-qD-D$, an integer $N=N(n)>0$ makes $L=-NqD$ $f$-generated and $f$-ample. Set $m_j=q(1+Nj)$, $1\leq j\leq n$, and $m_*=m_n$.
+
+Suppose the strict opposite of \eqref{eq:gap} holds at every divisorial valuation. For $m=m_j$, $mF$ is integral Cartier and
+\[
+ R_m=\lceil S_--(m-1)F\rceil=\lceil S_+\rceil-mF.
+\]
+Every coefficient inside the first ceiling is greater than $-1$ by the strict hypothesis, since at a prime $P$ it is $A_{X,B}(\ord_P)-1-(m-1)\Delta(\ord_P)$. At a nonexceptional prime for $p$, $F$ has coefficient zero and the coefficient of $S_-$ is $-b$ with $0\leq b<1$. Consequently $R_m$ is effective and $p$-exceptional. There is an equality of integral divisors
+\[
+ p^*(mD)+R_m=(p^+)^*(mD^+)+\lceil S_+\rceil
+ =K_U+\{-S_+\}+(m-1)(p^+)^*D^+.
+\]
+The fractional part has coefficients in $[0,1)$ and SNC support. The last summand is nef and big over both $p$ and $g=f\circ p=f^+\circ p^+$ (both maps are birational, and the positive adjoint is ample over $Z$). Relative Kawamata--Viehweg vanishing \cite{KM} applies to this integral divisor. The direct image to $X$ is $\cO_X(mD)$ by the projection formula and normality, since $p_*\cO_U(R_m)=\cO_X$. Leray therefore gives
+\[
+ R^j f_*\cO_X(m_jD)=0\qquad(1\leq j\leq n).
+\]
+Since $\cO_X(m_jD)=\cO_X(qD)\otimes\cO_X(L)^{-j}$, relative Castelnuovo--Mumford regularity \cite[Example 1.8.24]{LazI} makes $\cO_X(qD)$ $f$-generated. But it is anti-ample on a nontrivial contracted curve, a contradiction. This proves the non-strict lower bound in \eqref{eq:gap} for some prime-divisor valuation (the opposite strict inequalities even on the chosen resolution suffice).
+\end{proof}
+
+\begin{theorem}[Relative termination criterion with an explicit exclusion radius]\label{thm:relative}
+Assume the hypotheses of Theorem \ref{thm:comparison} and a common Cartier multiple $q\geq2$ of the adjoints on the prescribed sequence (or the tail in question). If a stage $i$ admits an initially nef $A$ with nef $D_i+A_i$ and
+\begin{equation}\label{eq:radius}
+ c_W\|[A]\|<\frac{\eta}{q(1+nN(n))-1},
+\end{equation}
+then no further flip in that sequence is possible. Hence cofinal nef approximation implies termination.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:eta} and \eqref{eq:tail}, $\Delta_j(v)/a_j(v)\leq c_W\|[A]\|/\eta$ for every $j\geq i$ and every $v$, contradicting Lemma \ref{lem:gap} at any further flip. Along a cofinal approximating sequence \eqref{eq:radius} must eventually hold.
+\end{proof}
+For a varying adjacent common Cartier multiple $q_j$, the same proof shows that if $c_W\|[A]\|>0$, every subsequent nontrivial flip satisfies
+\[
+ q_j(1+nN(n))-1\geq\frac{\eta}{c_W\|[A]\|}.
+\]
+Thus in a hypothetical infinite cofinally approximating sequence these adjacent common multiples must diverge uniformly on tails. This alone does not exclude such a sequence. One may take $q_j$ to be twice the least common multiple of the two global Cartier indices. If $T(A)=0$ the comparison already gives $p_i^*D_i=h^*D_M$, hence $D_i$ is nef, regardless of rationality.
+
+\section{Absolute projective case without a fixed nef model}
+In this section $X_0$ is projective over $k$, $B_0$ is rational, and the cofinal perturbations in Definition \ref{def:cofinal} are rational. We prove the uniform estimate without assuming a fixed minimal model. We use the smooth algebraic stabilization argument for asymptotic multiplier ideals of Lehmann \cite[Theorem 4.2]{Leh}, extended to singular pairs by Kim \cite{Kim}, and the uniform-discrepancy approach of Hacon--Wang \cite[Sections 2--3]{HW}. The change is the replacement of scaling relations by a pair of valuation inequalities valid for a prescribed path.
+
+Fix an ample Cartier $H$ on $X_0$ and a smooth projective log resolution $p:W\to X_0$ of the original pair. For rational $t>0$ such that $D_0+tH$ is big, let
+\[
+ \sigma_v(t)=v(\|D_0+tH\|)=\inf\{v(P): P\geq0,\ P\sim_\Q D_0+tH\}.
+\]
+This is the usual asymptotic order, equal to the infimum of normalized orders of base ideals over sufficiently divisible multiples. In particular it is unchanged on pulling the divisor back to $W$. It is nondecreasing as $t$ decreases, since adding an ample rational divisor allows a general effective representative with zero order at $v$. We write $\sigma_v=\lim_{t\downarrow0}\sigma_v(t)$ over positive rationals. Under the cofinal assumption these big classes exist for all $t>0$ as explained in the following lemma.
+
+\begin{lemma}[The valuation sandwich]\label{lem:sandwich}
+Under cofinal nef approximation, for every $i$ and every divisorial valuation $v$, $F_i(v)\leq\sigma_v$. If $D_i+A_i$ is nef for an initially nef rational divisor $A$, and $tH-A$ is ample, then $D_0+tH$ is big and
+\begin{equation}\label{eq:sandwich}
+ \sigma_v(t)\leq F_i(v)\leq\sigma_v.
+\end{equation}
+The first inequality holds for every later stage too.
+\end{lemma}
+\begin{proof}
+Let $L_i$ be an ample Cartier divisor on $X_i$ and $L$ its strict transform, rational Cartier on $X_0$. For sufficiently small rational $u>0$, both $D_i+A_i+uL_i$ and $tH-A-uL$ are ample on their respective models. A general effective rational representative $P_i$ of the first class has order zero at $v$ (take a sufficiently divisible very ample multiple); its strict transform $P_0$ is effective and rationally linearly equivalent to $D_0+A+uL$. This plus the ample class $tH-A-uL$ is big. As the cofinal perturbations tend to zero, $tH-A$ is ample for some such stage for every $t>0$. This also shows that $D_0$ is pseudo-effective.
+
+Take a common resolution extracting $v$; put
+\[
+ J_i=p_0^*(D_0+A)-p_i^*(D_i+A_i).
+\]
+Smallness gives exceptionality over both sides. Since $p_i^*(D_i+A_i)$ is nef, $-J_i$ is nef over $X_0$ and $J_i\geq0$. Furthermore
+\[
+ J_i-F_i=p_0^*A-p_i^*A_i\leq0
+\]
+by exceptionality and nefness over $X_i$ of the displayed difference. Now take a general effective representative $Q\sim_\Q tH-A-uL$ with zero order at $v$. Because strict transforms respect principal divisors in codimension one, the actual divisor $P_0+Q$ has order
+\[
+ v(P_0+Q)=J_i(v)+u\,v(p_0^*L-p_i^*L_i).
+\]
+It belongs to the rational linear system of $D_0+tH$. Taking $u\downarrow0$ proves $\sigma_v(t)\leq J_i(v)\leq F_i(v)$.
+
+For the other direction, at any fixed stage $i$, every effective rational representative $P_0\sim_\Q D_0+tH$ has effective strict transform $P_i$ on $X_i$. Their pullbacks differ by $F_i+t(p_0^*H-p_i^*H_i)$. As pullbacks of effective rational Cartier divisors remain effective,
+\[
+ v(P_0)\geq F_i(v)+t\,v(p_0^*H-p_i^*H_i).
+\]
+Take the infimum, then let $t\downarrow0$ for fixed $i,v$. This proves the upper bound; \eqref{eq:monotone} gives the persistence of the lower bound.
+\end{proof}
+
+\begin{lemma}[A uniform interval from one ideal]\label{lem:ideals}
+For each positive integer $s$ there is a nonzero coherent ideal $\mathcal I_s$ on $W$ and an index $i(s)$ such that, for all $i\geq i(s)$ and all divisorial valuations $v$,
+\begin{equation}\label{eq:idealinterval}
+ \frac{v(\mathcal I_s)}s\leq F_i(v)\leq\sigma_v\leq\frac{v(\mathcal I_s)+A_W(v)}s.
+\end{equation}
+In particular $0\leq\Delta_i(v)\leq A_W(v)/s$ on that entire tail.
+\end{lemma}
+\begin{proof}
+Write $P=p^*D_0$, $H_W=p^*H$. For a fixed decreasing sequence of positive rational numbers $t_l\downarrow0$ with $t_l\leq1$, define
+\[
+ I_{s,l}=\cJ(\|s(P+t_lH_W)\|).
+\]
+These are the usual asymptotic multiplier ideals of big rational divisors on the smooth projective $W$. For common divisible multiples the base ideal of the larger class contains that of the smaller, since the difference is a basepoint-free multiple of $H_W$ after clearing denominators. Monotonicity of multiplier ideals and their stabilized definition yield $I_{s,l+1}\subseteq I_{s,l}$.
+
+For fixed $s$, take a very ample divisor $V$ on $W$ and a Cartier divisor $L_s$ so positive that $L_s-jV-K_W-s(P+tH_W)$ is ample for $0\leq t\leq1$ and $1\leq j\leq n$. The choice is possible by ampleness and compactness of this segment, for example by choosing both endpoint differences ample. Asymptotic Nadel vanishing \cite{LazII} gives
+\[
+ H^j(W,\cO_W(L_s-jV)\otimes I_{s,l})=0\quad(1\leq j\leq n).
+\]
+This version follows as well by representing the asymptotic ideal by a general sufficiently divisible member of the linear system divided by its multiplicity and applying ordinary Nadel vanishing. Castelnuovo--Mumford regularity implies that $\cO_W(L_s)\otimes I_{s,l}$ is globally generated, for every $l$. Its space of sections is a subspace of the fixed finite-dimensional $H^0(W,\cO_W(L_s))$, and global generation determines the subsheaf from that subspace. Thus the descending chain stabilizes. Denote the eventual nonzero ideal by $\mathcal I_s$. This is the algebraic bounded-classes stabilization mechanism, not an application of Noetherianity to descending chains of arbitrary ideals; compare \cite[Theorem 4.2]{Leh} and \cite{Kim}.
+
+For every $v$ the standard asymptotic multiplier-ideal estimates are
+\begin{equation}\label{eq:multineq}
+ s\sigma_v(t_l)-A_W(v)\leq v(I_{s,l})\leq s\sigma_v(t_l).
+\end{equation}
+For clarity, the first inequality follows by choosing the sufficiently divisible linear system defining $I_{s,l}$ and applying the resolution formula for multiplier ideals on a model extracting $v$. The second follows from the inclusion of the base ideal of a multiple $ms(P+t_lH_W)$ in its asymptotic multiplier ideal, and asymptotic subadditivity \cite{DEL,LazII} which puts the latter ideal in $I_{s,l}^m$. Divide the resulting valuation inequality by $m$ and take the asymptotic infimum. The argument for rational divisors is obtained by taking all multiples sufficiently divisible. The estimates also hold after multiplying normalized divisorial valuations by positive constants.
+
+For some $l_0$ we have $I_{s,l}=\mathcal I_s$ for every $l\geq l_0$. Taking $l\to\infty$ in the left inequality of \eqref{eq:multineq} gives $\sigma_v\leq (v(\mathcal I_s)+A_W(v))/s$, in particular finiteness. Apply the right inequality at $l_0$. By cofinal nef approximation there is a stage $i(s)$ for which $t_{l_0}H-A$ is ample and the transformed perturbed adjoint is nef. Lemma \ref{lem:sandwich} gives $\sigma_v(t_{l_0})\leq F_i(v)$ for every $i\geq i(s)$, simultaneously in $v$. Combine these bounds to obtain \eqref{eq:idealinterval} and subtract the bounds at consecutive stages.
+\end{proof}
+
+\begin{theorem}[Absolute termination criterion]\label{thm:absolute}
+Let the projective rational-boundary sequence satisfy cofinal nef approximation by rational Cartier divisors. If all its adjoints have a common Cartier multiple, the sequence terminates. No fixed nef model is assumed.
+\end{theorem}
+\begin{proof}
+On $W$ choose the constant $\eta>0$ in \eqref{eq:eta}, now using the SNC support of $B_W$ alone. Choose a positive integer $s>(q(1+nN(n))-1)/\eta$. Lemma \ref{lem:ideals} implies $\Delta_i(v)/a_i(v)\leq1/(s\eta)$ on the entire tail, contradicting Lemma \ref{lem:gap} at any flip there.
+\end{proof}
+This argument requires absolute projectivity for finite-dimensional spaces of global sections. Relative global generation alone over an affine base is not a descending chain condition for subsheaves. The relative theorem in Section 3 uses a different, fixed-nef-model hypothesis to avoid this difficulty.
+
+\section{Conditional removal of the index hypothesis over the complex numbers}
+We isolate the external input. We do not certify the proof of this recent theorem here. In the notation of Hacon--Wang \cite[Theorem 4.1, Proposition 4.3 and Section 5]{HW}, its source is Theorem 3.1 of the September 2026 OpenAI manuscript \cite{OAI}. The following consequence is the only additional assertion needed:
+\begin{quote}
+\textbf{Residue-detection assertion (R).} For a sequence of complex algebraic klt germs $(X_i,B_i,x_i)$ of fixed dimension $n\geq2$, with $dB_i$ integral for fixed positive integer $d$, write $r_i$ for the local Cartier index of $d(K_{X_i}+B_i)$ at $x_i$. If $r_i\to\infty$, and $k_i\in\{0,\ldots,r_i-1\}$ are arbitrarily prescribed, after passing to a subsequence there exist integer-valued divisorial valuations $v_i$ centered at $x_i$, a finite constant $C$, and a fixed positive integer $\ell$ such that
+\[
+ A_{X_i,B_i}(v_i)\leq C,\qquad dA_{X_i,B_i}(v_i)\equiv\ell k_i/r_i\pmod{\Z}.
+\]
+\end{quote}
+The assertion concerns positive integral multiples of divisorial orders, not necessarily normalized orders. It is local, and does not assume scaling or termination. Here is a verification of the reduction of (R) to the stated cyclic valuation theorem, in the algebraic complex setting. This identifies precisely the dependency.
+
+Work on an affine neighborhood of each $x_i$ trivializing the relevant Cartier multiple of the integral Weil divisor $dD_i$. Its cyclic index cover is finite quasi-\'etale. The local index being $r_i$, the cover has a unique point above $x_i$: in its reflexive graded algebra, an invertible homogeneous element of nonzero degree $0<a<r_i$ in the stalk would trivialize $a dD_i$, contradicting minimality of the index. Each such homogeneous element has a power in the maximal ideal of the degree-zero local ring, and so the reduced fiber algebra is the residue field. Next take the canonical index-one cover near that point and a Galois closure over the original germ, shrinking the affine neighborhood as needed. The maps are quasi-\'etale; on the closure the canonical divisor and the pulled back $dD_i$ are Cartier and the pulled back pair is klt. The stabilizer of a point over $x_i$ surjects onto the first cyclic deck group: any lift of an element can be corrected by an element in the kernel, which acts transitively on points above the unique intermediate point. Thus the pulled back $dD_i$ has a semi-invariant generator $\xi$ whose character on this stabilizer has image $\mu_{r_i}$. This is the index-cover construction in \cite[Lemma 5.1]{HW}; a generator for the canonical bundle can also be made semi-invariant by character averaging, remaining nonzero near the fixed point.
+
+Choose $g_i$ with the character of $\xi$ equal to $\exp(2\pi\mathrm i k_i/r_i)$. Apply the cyclic valuation theorem as stated in \cite[Theorem 4.1]{HW} to the Gorenstein klt cover with cyclic group generated by $g_i$ and its semi-invariant canonical generator. We obtain positive multiples $w_i=c_i\ord_{P_i}$ of prime orders with $A_{V_i}(w_i)\leq C$ and a fixed $\ell>0$, such that $w_i(F)\equiv\ell\operatorname{angle}(\chi_F(g_i))\pmod\Z$ for all rational eigenfunctions $F$. The restriction is integral on the cyclic invariant field. To check the analogous congruence for the canonical generator $\theta$, let the ramification index of the restriction of $\ord_{P_i}$ to that invariant field be $e_i$. In characteristic zero the inertia group has order $e_i$, with a generator $\tau_i$ acting on a uniformizer modulo its square by $\exp(2\pi\mathrm i/e_i)$ and trivially on the residue field. Integrality implies $c_i e_i\in\Z$. A rational eigenfunction with faithful cyclic character exists by the normal basis theorem. Its leading term under inertia and the cyclic valuation congruence imply $g_i^\ell=\tau_i^{c_i e_i}$, just as in the proof of \cite[Proposition 4.3]{HW}.
+At the generic point of $P_i$ the leading term of the rational top form $\theta$ transforms under $\tau_i$ by $\exp(2\pi\mathrm i(1+\ord_{P_i}\theta)/e_i)$: the leading power of a uniformizer contributes its order, its differential contributes one, and residue differentials contribute no character. Equivalently one can compute with a uniformizer and lifts of a separating transcendence basis of the residue field in the completed discrete valuation field. Since $\theta$ is nonvanishing as a canonical generator on the germ, $1+\ord_{P_i}\theta=A_{V_i}(\ord_{P_i})$. Consequently
+\[
+ A_{V_i}(w_i)\equiv\ell\operatorname{angle}(\chi_\theta(g_i))\pmod\Z.
+\]
+The ratio $F=\xi/\theta^{\otimes d}$ is a rational eigenfunction, with divisor $-dB_{V_i}$ on the cover germ. For the restricted valuation $v_i=w_i|_{k(X_i)}$, the quasi-\'etale log-discrepancy formula gives
+\[
+ d A_{X_i,B_i}(v_i)=dA_{V_i,B_{V_i}}(w_i)=d A_{V_i}(w_i)+w_i(F).
+\]
+The first expression is bounded by $dC$ since the pulled back boundary is effective. The two character congruences give exactly the congruence in (R). Restrictions to the original function field are integer valued since it is a subfield of the cyclic invariant field; a finite extension preserves residue transcendence degree and discreteness, so these restrictions are positive integral multiples of divisorial orders centered at $x_i$. This algebraic argument uses the cyclic valuation theorem, not a compactification of analytic germs. We use (R) conditionally throughout.
+
+\begin{corollary}[Conditional relative index removal]\label{cor:relative-index}
+Assume (R), work over $\C$, and let $B_0$ be rational. In Theorem \ref{thm:relative}, the common Cartier multiple assumption can be omitted if there are cofinal nef approximations.
+\end{corollary}
+\begin{proof}
+If local indices of $dD_i$ are unbounded, choose a subsequence tending to infinity and closed points with $r_i\to\infty$, where $d$ clears the original boundary denominators. Smallness preserves these denominators. Choose an irrational $0<\alpha<1$ and $k_i=\lfloor r_i\alpha\rfloor$. By (R), $a_i(v_i)\leq C$ and $d a_i(v_i)\equiv\ell k_i/r_i\pmod\Z$. By \eqref{eq:eta}, $A_W(v_i)\leq C/\eta$. Corollary \ref{cor:tail}, using a cofinal subsequence and monotonicity, gives $a_M(v_i)-a_i(v_i)\to0$. Fix $q_M$ with $q_M D_M$ Cartier. For every integer-valued divisorial valuation, $q_M a_M(v_i)$ is integral: compute on a resolution and use that $K$ is integral. Hence $q_Md a_i(v_i)$ tends to zero modulo $\Z$, contradicting its limit $q_M\ell\alpha$ modulo $\Z$. All local indices are therefore bounded. A common multiple of the integers up to this bound, multiplied by $d$, makes every $D_i$ Cartier after multiplication; Theorem \ref{thm:relative} applies. Closed points suffice to detect all local Cartier failures, since the Cartier locus of an integral rational Cartier Weil divisor is open and every nonempty closed subset of a variety over $\C$ contains a closed point.
+\end{proof}
+
+For the absolute case without $M$, one can replace the fixed denominator of $a_M$ by the countability argument in Hacon--Wang \cite[Proposition 3.2]{HW}. We give its details in our setting, so the exact use of the ideal sandwich is visible.
+\begin{lemma}[Countable limits for bounded-discrepancy sequences]\label{lem:countable}
+Under the hypotheses of Lemma \ref{lem:ideals} there is a countable subset $\mathcal A\subset\R$ such that any finite limit of $a_{i_j}(v_j)$, with $i_j\to\infty$, $v_j$ integer-valued divisorial, and $\sup_j A_W(v_j)<\infty$, belongs to $\mathcal A$.
+\end{lemma}
+\begin{proof}
+The prime divisorial supports on $W$ of all the ideals $\mathcal I_s$ lie in the fixed exceptional divisor of $p:W\to X_0$, by the lower bound in \eqref{eq:idealinterval} and the fact that every $F_i$ is exceptional over $X_0$. Choose once and for all a tower of smooth projective resolutions $W_t\to W_{t-1}$, $W_0=W$, so $W_t$ principalizes the ideals $\mathcal I_1,\ldots,\mathcal I_t$ and the union of its exceptional divisors over $W$ and strict transforms of the exceptional divisors of $p$ is SNC. Choose $W$ itself to have SNC exceptional divisor for $p$. For fixed $t$, $v_j(K_{W_t/W})=A_W(v_j)-A_{W_t}(v_j)$ is a nonnegative bounded integer. A diagonal subsequence makes all these values eventually constant for each fixed $t$. Their eventual constants form a bounded nondecreasing integer sequence in $t$, so they stabilize at some $t_0$. For every fixed $t\geq t_0$, we have $v_j(K_{W_t/W_{t_0}})=0$ for all sufficiently large $j$.
+
+On $W_{t_0}$ the divisorial parts $D_s$ of the pulled back ideals $\mathcal I_s$ are supported on a fixed finite set: strict transforms of the exceptional divisors of $p$ and divisors exceptional over $W$. For a chosen $s$ principalize on $W_t$ with $t\geq\max(t_0,s)$. The pullback ideal divisor differs from the pullback of $D_s$ by an effective exceptional divisor over $W_{t_0}$ (factor off $D_s$ on that smooth model). The latter difference is bounded coefficientwise by a finite multiple of $K_{W_t/W_{t_0}}$, which is strictly positive on all exceptional primes of this birational morphism of smooth varieties. Hence it has zero $v_j$-order for all large $j$, for this fixed $s$. Orders of the finitely many support divisors of $D_s$ on $W_{t_0}$ are nonnegative integers bounded by $A_{W_{t_0}}(v_j)\leq A_W(v_j)$. Passing to a subsequence makes these orders constant. It follows that $v_j(\mathcal I_s)$ has an eventual value $b_s$, for every fixed $s$, and the whole list $(b_s)$ is determined by the integer $t_0$ and a finite tuple of integers. There are only countably many such lists.
+
+If $F_{i_j}(v_j)\to f$, and $A_W(v_j)\leq N$ for an integer $N$, then \eqref{eq:idealinterval} gives $b_s/s\leq f\leq(b_s+N)/s$ for all positive integers $s$. For each $N$ and each list the intersection contains at most one number. Thus the set of possible limits $f$ is countable. Finally, $a_0(v_j)$ belongs to a fixed discrete lattice $q_0^{-1}\Z$ because $q_0D_0$ is Cartier, and is bounded for bounded $A_W(v_j)$: compute $a_0(v_j)=A_W(v_j)-v_j(B_W)$ and bound orders of the finitely many SNC components of $B_W$ by $A_W(v_j)$. It is eventually constant on a further subsequence. If $a_{i_j}(v_j)$ converges, $F_{i_j}(v_j)$ converges on that subsequence, so adding the countable possibilities for $a_0$ proves the claim.
+\end{proof}
+
+\begin{corollary}[Conditional absolute index removal]\label{cor:abs-index}
+Assume (R) over $\C$. Every prescribed sequence in Theorem \ref{thm:absolute} terminates, without the common Cartier multiple hypothesis.
+\end{corollary}
+\begin{proof}
+Suppose the indices are unbounded and select $r_i,x_i,d$ as in Corollary \ref{cor:relative-index}. For the fixed countable set $\mathcal A$ of Lemma \ref{lem:countable}, choose $\alpha\in(0,1)$ such that $\ell\alpha\not\equiv da\pmod\Z$ for any positive integer $\ell$ and any $a\in\mathcal A$; the excluded set is countable. Set $k_i=\lfloor r_i\alpha\rfloor$. Apply (R) and \eqref{eq:eta}. The resulting $a_i(v_i)$ and $A_W(v_i)$ are bounded. A subsequence has $a_i(v_i)\to a\in\mathcal A$, but the congruences from (R) imply $da\equiv\ell\alpha\pmod\Z$, impossible. A uniform Cartier multiple follows as before, and Theorem \ref{thm:absolute} applies.
+\end{proof}
+
+\section{Limitations and the actual missing implication}
+The point of Theorems \ref{thm:comparison}, \ref{thm:relative} and \ref{thm:absolute} is to replace a finite set of detecting valuations by an estimate simultaneous in all valuations, and to avoid scaling equalities along the chosen path. The local gap and the countability/index mechanism are credited to Hacon--Wang, the fixed-twist stabilization to Lehmann and Kim, and the cyclic valuation input is explicitly conditional. We know of no exact identification in the cited literature of the cofinal criterion in these forms, but do not claim priority. Hacon--Wang treat scaling in their preprint; Lazi\'c--Xie \cite{LX} give a different conjectural bridge from existence of minimal models to arbitrary pseudo-effective sequences. Hashizume \cite{Hash} treats big boundaries or big adjoints in a recent preprint. None of those statements by itself establishes the cofinal hypothesis for arbitrary paths.
+
+For the relative result, no projective compactification of $S$ or extension of an infinite sequence is needed. Every comparison is on a finite common resolution over $S$, and the local vanishing is relative to each flipping contraction. For the absolute result the use of global sections is explicitly restricted to the projective case. We have not proved a general extension from absolute termination to arbitrary relative bases; restricting or compactifying a finite prefix does not by itself extend a whole infinite sequence with its chosen extremal rays. The conditional index-removal statements are only over $\C$ here. The comparison theorem allows real boundaries, but the local gap and index arguments need rational adjoints. In particular they cannot be applied to an irrational boundary by selecting rational perturbations separately at infinitely many stages: strict inequalities for a single stage do not furnish a single uniform denominator or a perturbation valid for the tail.
+
+The first unproved implication in this approach is precisely that a prescribed infinite pseudo-effective sequence admits \eqref{eq:cofinal}, or another estimate forcing the same uniform tail bound. Existence of a nef model elsewhere does not show that arbitrarily late marked nef cones of the actual sequence meet small translates of the original nef cone. Monotone bounded discrepancy gains alone are not enough: on an abstract tower obtained by blowing up distinct smooth closed points of a smooth divisor on a smooth projective surface, the strict transforms of that divisor define decreasing effective Cartier b-divisors bounded by its pullback. Their traces on the original surface are constant, while the difference at the valuation of each newly blown-up point has order one and the original smooth log discrepancy is two. This is not a flip sequence. It demonstrates exactly the failure of inferring uniform convergence from bounded monotone b-divisors, or from stabilization of their codimension-one traces. Nor does it contradict the nef comparisons proved above.
+
+For an infinite non-pseudo-effective sequence the cofinal condition is not expected to apply: the small transforms of nef perturbed classes are pseudo-effective on the absolute original model and a limit would make the adjoint pseudo-effective. A separate mechanism is necessary. Even in the pseudo-effective rational case the cofinal condition is not presently deduced from the hypotheses of MathDB problem 394012 \cite{MathDB}. The unconditional part of the note proves a bounded-index termination criterion, not unrestricted termination. The relative comparison additionally assumes a fixed nef birational contraction with \eqref{eq:E}. The conditional removal of the index hypothesis relies on the unverified-here external cyclic valuation theorem. No assertion of a prize solution, independent expert certification, or definitive novelty is made.
+
+\paragraph{AI assistance and provenance.} This private research note was developed, mathematically checked and written with substantial assistance from OpenAI ChatGPT in regular Chat. The two emails are contact bylines only. No independent human referee or proof-assistant verification is asserted. The earlier dual-cone obstruction note is not reproduced here; this note concerns uniform chronological discrepancy estimates and cofinal approximation. No external publication or submission was performed as part of this work.
+
+\begin{thebibliography}{99}
+\bibitem{BCHM} C. Birkar, P. Cascini, C. D. Hacon and J. McKernan, \emph{Existence of minimal models for varieties of log general type}, J. Amer. Math. Soc. 23 (2010), 405--468, especially Theorem 3.9.1. \href{https://arxiv.org/abs/math/0610203}{arXiv:math/0610203}.
+\bibitem{DEL} J.-P. Demailly, L. Ein and R. Lazarsfeld, \emph{A subadditivity property of multiplier ideals}, Michigan Math. J. 48 (2000), 137--156. \href{https://arxiv.org/abs/math/0002035}{arXiv:math/0002035}.
+\bibitem{HW} C. Hacon and P. Wang, \emph{Termination of the K\"ahler MMP with scaling}, preprint, version 1, 22 November 2026, especially Sections 2--6. \href{https://arxiv.org/html/2611.29683v1}{arXiv:2611.29683v1 (HTML)}.
+\bibitem{Hash} K. Hashizume, \emph{Full termination of MMP for klt pairs with big boundaries}, preprint, version 3, December 2026. \href{https://arxiv.org/abs/2609.33679}{arXiv:2609.33679}.
+\bibitem{Kim} D. Kim, \emph{On diminished multiplier ideal and the termination of flips}, European J. Math. 12 (2026), article 10. \href{https://doi.org/10.1007/s40879-026-00885-6}{DOI:10.1007/s40879-026-00885-6}; \href{https://arxiv.org/abs/2405.11902}{arXiv:2405.11902}. For the bounded-class descending-chain argument see Lemma 4.10 in the initial arXiv version (numbering may differ in the published version).
+\bibitem{Kol} J. Koll\'ar, \emph{Effective base point freeness}, Math. Ann. 296 (1993), 595--605.
+\bibitem{KM} J. Koll\'ar and S. Mori, \emph{Birational Geometry of Algebraic Varieties}, Cambridge Tracts in Mathematics 134, Cambridge University Press, 1998.
+\bibitem{LazI} R. Lazarsfeld, \emph{Positivity in Algebraic Geometry I}, Ergebnisse der Mathematik 48, Springer, 2004.
+\bibitem{LazII} R. Lazarsfeld, \emph{Positivity in Algebraic Geometry II}, Ergebnisse der Mathematik 49, Springer, 2004, Chapters 9 and 11, especially asymptotic subadditivity and Nadel vanishing.
+\bibitem{Leh} B. Lehmann, \emph{Algebraic bounds on analytic multiplier ideals}, Ann. Inst. Fourier 64 (2014), 1077--1108, especially Theorem 4.2. \href{https://doi.org/10.5802/aif.2874}{DOI:10.5802/aif.2874}.
+\bibitem{LX} V. Lazi\'c and Z. Xie, \emph{Nakayama--Zariski decomposition and the termination of flips}, \`Epijournal de G\'eom\'etrie Alg\'ebrique 9 (2025), article 24. \href{https://arxiv.org/abs/2305.01752}{arXiv:2305.01752}.
+\bibitem{OAI} OpenAI, \emph{Minimal models and Mori fibre spaces for generalized log canonical $\Q$-pairs}, preprint, 24 September 2026, Theorem 3.1, as stated in \cite[Theorem 4.1]{HW}. \href{https://github.com/openai/math/blob/main/preprints/Minimal-models-and-Mori-fibre-spaces-for-generalized-log-canonical-Q-pairs-September-24-2026/paper.pdf}{Public manuscript}.
+\bibitem{MathDB} MathDB, \emph{Termination of flips}, problem 394012, accessed 12 December 2026. \url{https://mathdb.com/p/394012/termination-of-flips}.
+\end{thebibliography}
+\end{document}
