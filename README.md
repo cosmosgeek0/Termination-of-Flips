@@ -2,9 +2,9 @@
 
 ## Cofinal nef approximation and termination
 
-[Read the paper (PDF, 41 pages)](cofinal-nef-termination.pdf) · [LaTeX source](cofinal-nef-termination.tex)
+[Read the paper (PDF, 49 pages)](cofinal-nef-termination.pdf) · [LaTeX source](cofinal-nef-termination.tex)
 
-The paper develops tests using discrepancies, thresholds and adjunction. Under compatibility hypotheses the argument excludes entire fibers of persistent log-canonical centers, including moving points on curve centers. Constructing compatible tests for arbitrary sequences remains open.
+A flip calculation shows how raising a coefficient to one can destroy the required discrepancy comparison. A separate termination criterion uses compatible tests with base loci of dimension at most one along a cofinal subsequence. Constructing such tests for general sequences remains open.
 
 ## First working paper
 
