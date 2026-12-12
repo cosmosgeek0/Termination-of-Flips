@@ -2,9 +2,9 @@
 
 ## Cofinal nef approximation and termination
 
-[Read the paper (PDF, 26 pages)](cofinal-nef-termination.pdf) · [LaTeX source](cofinal-nef-termination.tex)
+[Read the paper (PDF, 34 pages)](cofinal-nef-termination.pdf) · [LaTeX source](cofinal-nef-termination.tex)
 
-A discrepancy estimate controls later steps of a sequence under explicit approximation and index hypotheses. The residual-ideal method uses a fixed-carrier approximation. A separate conditional argument derives termination for real boundaries from uniform tail control and a cyclic valuation theorem. The extension reduces the uniformity test to bounded integral valuations and isolates the problem of moving centers. A toric construction tests the limits of pointwise stabilization.
+The paper develops a criterion using discrepancies and a separate test using finite families of thresholds. The latter can detect entire fibers under stated hypotheses. Detecting moving proper subvarieties remains open.
 
 ## First working paper
 
