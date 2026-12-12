@@ -2,9 +2,9 @@
 
 ## Cofinal nef approximation and termination
 
-[Read the paper (PDF, 34 pages)](cofinal-nef-termination.pdf) · [LaTeX source](cofinal-nef-termination.tex)
+[Read the paper (PDF, 41 pages)](cofinal-nef-termination.pdf) · [LaTeX source](cofinal-nef-termination.tex)
 
-The paper develops a criterion using discrepancies and a separate test using finite families of thresholds. The latter can detect entire fibers under stated hypotheses. Detecting moving proper subvarieties remains open.
+The paper develops tests using discrepancies, thresholds and adjunction. Under compatibility hypotheses the argument excludes entire fibers of persistent log-canonical centers, including moving points on curve centers. Constructing compatible tests for arbitrary sequences remains open.
 
 ## First working paper
 
